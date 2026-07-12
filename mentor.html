@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Mentor & Assessment — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mentor.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mentor.html" class="nav-link active">AI Mentor</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="mentor-hero">
+  <div class="mentor-hero-content">
+    <div class="hero-badge">🤖 AI-Powered Personalised Learning</div>
+    <h1 class="hero-title">Your Personal <span class="highlight">AI Mentor</span></h1>
+    <p class="hero-subtitle">Take the Assessment Test, get your weakness analysis, and receive a personalised study plan</p>
+  </div>
+</section>
+
+<!-- TAB NAV -->
+<div class="mentor-tabs">
+  <button class="mtab active" onclick="showTab('chat',this)">💬 AI Chat Mentor</button>
+  <button class="mtab" onclick="showTab('assess',this)">📊 Take Assessment</button>
+  <button class="mtab" onclick="showTab('report',this)">📋 My Report</button>
+</div>
+
+<!-- ===================== CHAT TAB ===================== -->
+<div id="tab-chat" class="tab-content active container">
+  <div class="chat-layout">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg bot">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-bubble">
+          Hello Warrior! 👋 I'm your DefencePrep AI Mentor.<br><br>
+          Ask me anything about CDS preparation — study tips, weak topics, SSB strategy, exam pattern, or book recommendations!<br><br>
+          <strong>Try asking:</strong><br>
+          • "How to improve in Maths?"<br>
+          • "Tips for SSB interview"<br>
+          • "Best books for CDS"<br>
+          • "Make me a study plan"
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask your mentor anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="btn btn-primary" onclick="sendChat()">Send →</button>
+    </div>
+    <div class="quick-prompts">
+      <span class="qprompt" onclick="askPrompt('How to improve in English for CDS?')">English tips</span>
+      <span class="qprompt" onclick="askPrompt('Tips for CDS Mathematics?')">Maths tips</span>
+      <span class="qprompt" onclick="askPrompt('How to prepare GK for CDS?')">GK tips</span>
+      <span class="qprompt" onclick="askPrompt('What is the CDS exam pattern?')">Exam pattern</span>
+      <span class="qprompt" onclick="askPrompt('SSB interview tips')">SSB tips</span>
+      <span class="qprompt" onclick="askPrompt('Best books for CDS preparation?')">Best books</span>
+      <span class="qprompt" onclick="askPrompt('Give me a daily study schedule')">Study schedule</span>
+      <span class="qprompt" onclick="askPrompt('How to improve weak topics?')">Weak topics</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ASSESSMENT TAB ===================== -->
+<div id="tab-assess" class="tab-content hidden container">
+  <div class="assess-header">
+    <h2 style="color:white;font-family:Rajdhani,sans-serif;font-size:1.8rem">Personalised Assessment Test</h2>
+    <p style="color:#888">Answer questions from all topics — we'll identify your strengths and weaknesses</p>
+  </div>
+
+  <div id="assessSetup" class="assess-setup">
+    <h3>Configure Your Test</h3>
+    <div class="setup-options">
+      <div class="setup-option">
+        <label>Subject</label>
+        <select id="assessSubject">
+          <option value="">All Subjects (Full Mock)</option>
+          <option value="English">English Only</option>
+          <option value="Elementary Mathematics">Mathematics Only</option>
+          <option value="General Knowledge">General Knowledge Only</option>
+        </select>
+      </div>
+      <div class="setup-option">
+        <label>Number of Questions</label>
+        <select id="assessCount">
+          <option value="10">10 Questions (Quick)</option>
+          <option value="20" selected>20 Questions (Standard)</option>
+          <option value="30">30 Questions (Full)</option>
+          <option value="50">50 Questions (Intensive)</option>
+        </select>
+      </div>
+      <div class="setup-option">
+        <label>Year Range</label>
+        <select id="assessYear">
+          <option value="">All Years (2015-2024)</option>
+          <option value="recent">Recent (2020-2024)</option>
+          <option value="old">Classic (2015-2019)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="startAssessment()" style="margin-top:1.5rem;font-size:1rem;padding:14px 32px">
+      🚀 Start Assessment
+    </button>
+  </div>
+
+  <div id="assessQuiz" class="hidden">
+    <div class="assess-progress-bar">
+      <div class="assess-progress-fill" id="progressFill"></div>
+    </div>
+    <div class="assess-meta">
+      <span id="qCounter">Question 1/20</span>
+      <span id="assessTimer" class="timer">⏱ 0:00</span>
+      <span id="assessScore">✅ 0 correct</span>
+    </div>
+    <div id="assessQuestion" class="assess-question-area"></div>
+  </div>
+</div>
+
+<!-- ===================== REPORT TAB ===================== -->
+<div id="tab-report" class="tab-content hidden container">
+  <div id="reportEmpty" class="report-empty">
+    <div style="font-size:4rem">📊</div>
+    <h3 style="color:white;margin:1rem 0">No Report Yet</h3>
+    <p style="color:#888">Complete an Assessment Test first to see your personalised report.</p>
+    <button class="btn btn-primary" onclick="showTab('assess',document.querySelectorAll('.mtab')[1])" style="margin-top:1rem">
+      Take Assessment Now →
+    </button>
+  </div>
+  <div id="reportContent" class="hidden"></div>
+</div>
+
+<footer class="footer" style="margin-top:4rem">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="mentor.js"></script>
+</body>
+</html>
