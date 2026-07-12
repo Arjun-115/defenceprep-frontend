@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CDS Prep — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="cds.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="index.html#exams" class="nav-link">All Exams</a></li>
+    <li><a href="#" class="nav-link active">CDS Prep</a></li>
+    <li><a href="index.html#ssb" class="nav-link">SSB Prep</a></li>
+  </ul>
+</nav>
+
+<!-- CDS HERO -->
+<section class="cds-hero">
+  <div class="cds-hero-content">
+    <div class="hero-badge">⚔️ Combined Defence Services</div>
+    <h1 class="hero-title">CDS <span class="highlight">Subject-Wise</span> Preparation</h1>
+    <p class="hero-subtitle">Topic-wise PYQs from 2015–2024 across all 3 CDS subjects</p>
+    <div class="cds-stats" id="cdsStats">
+      <div class="cds-stat"><span class="stat-num" id="totalQ">—</span><span class="stat-label">PYQ Questions</span></div>
+      <div class="cds-stat"><span class="stat-num" id="yearRange">—</span><span class="stat-label">Year Range</span></div>
+      <div class="cds-stat"><span class="stat-num">3</span><span class="stat-label">Subjects</span></div>
+      <div class="cds-stat"><span class="stat-num">20+</span><span class="stat-label">Topics</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECT TABS -->
+<div class="subject-nav" id="subjectNav">
+  <button class="subj-tab active" data-subject="" onclick="switchSubject('', this)">📋 All Subjects</button>
+  <button class="subj-tab" data-subject="English" onclick="switchSubject('English', this)">📝 English</button>
+  <button class="subj-tab" data-subject="Elementary Mathematics" onclick="switchSubject('Elementary Mathematics', this)">📐 Mathematics</button>
+  <button class="subj-tab" data-subject="General Knowledge" onclick="switchSubject('General Knowledge', this)">🌍 General Knowledge</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="cds-main container">
+
+  <!-- LEFT: Topic Sidebar -->
+  <aside class="topic-sidebar" id="topicSidebar">
+    <div class="sidebar-header">Topics</div>
+    <div id="topicList"></div>
+  </aside>
+
+  <!-- RIGHT: Questions Panel -->
+  <main class="questions-panel">
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <select id="yearFilter" onchange="applyFilters()">
+        <option value="">All Years</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2017">2017</option>
+        <option value="2016">2016</option>
+        <option value="2015">2015</option>
+      </select>
+      <select id="paperFilter" onchange="applyFilters()">
+        <option value="">Both Papers</option>
+        <option value="I">Paper I</option>
+        <option value="II">Paper II</option>
+      </select>
+      <div class="filter-result" id="filterResult">Loading...</div>
+      <button class="btn btn-primary" onclick="startQuizMode()" id="quizModeBtn">🎯 Quiz Mode</button>
+    </div>
+
+    <!-- Quiz Score Banner -->
+    <div id="quizBanner" class="quiz-banner hidden">
+      <div class="quiz-banner-inner">
+        <div>
+          <div class="score-big" id="quizScoreNum">—</div>
+          <div id="quizScoreMsg" style="color:#ccc;margin-top:4px"></div>
+        </div>
+        <button class="btn btn-outline" onclick="resetQuiz()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Questions -->
+    <div id="questionsContainer"></div>
+
+    <!-- Submit -->
+    <div class="submit-row hidden" id="submitRow">
+      <button class="btn btn-primary" onclick="submitQuiz()">Submit & See Score</button>
+      <span id="answeredCount" style="color:#888;font-size:0.9rem"></span>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer" style="margin-top:4rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="cds.js"></script>
+</body>
+</html>

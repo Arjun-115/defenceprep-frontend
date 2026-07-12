@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DefencePrep AI — Crack Your Defence Exam</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🛡️</span>
+    <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#exams" class="nav-link">Exams</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="#pyq" class="nav-link">PYQ</a></li>
+    <li><a href="#ssb" class="nav-link">SSB Prep</a></li>
+    <li><a href="#learning" class="nav-link">My Learning</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 India's #1 Defence Exam Prep Platform</div>
+    <h1 class="hero-title">Prepare to <span class="highlight">Serve</span> the Nation</h1>
+    <p class="hero-subtitle">Comprehensive preparation for CDS, AFCAT, NDA, Navy & SSB with AI-powered personalized learning</p>
+    <div class="hero-buttons">
+      <a href="#exams" class="btn btn-primary">Start Preparing →</a>
+      <a href="#pyq" class="btn btn-outline">Attempt PYQs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Exam Tracks</span></div>
+      <div class="stat"><span class="stat-num">650+</span><span class="stat-label">PYQ Questions</span></div>
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">OLQs Covered</span></div>
+      <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Forever</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMS SECTION -->
+<section id="exams" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Choose Your Exam</h2>
+      <p class="section-subtitle">Select the exam you're targeting and get a personalized preparation roadmap</p>
+    </div>
+    <div class="exam-grid" id="examGrid">
+      <div class="loading">Loading exams...</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM DETAIL MODAL -->
+<div id="examModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- PYQ SECTION -->
+<section id="pyq" class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Previous Year Questions</h2>
+      <p class="section-subtitle">Practice real exam questions and boost your confidence</p>
+    </div>
+    <div class="pyq-filters">
+      <select id="pyqExamFilter" onchange="loadPYQ()">
+        <option value="">All Exams</option>
+        <option value="cds">CDS</option>
+        <option value="nda">NDA</option>
+        <option value="afcat">AFCAT</option>
+        <option value="na">Navy</option>
+      </select>
+      <select id="pyqYearFilter" onchange="loadPYQ()">
+        <option value="">All Years</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+      </select>
+      <button class="btn btn-primary" onclick="loadPYQ()">Filter</button>
+    </div>
+    <div id="pyqContainer" class="pyq-container"></div>
+    <div id="quizScore" class="quiz-score hidden"></div>
+    <div class="pyq-actions hidden" id="pyqActions">
+      <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- SSB SECTION -->
+<section id="ssb" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">SSB Interview Prep</h2>
+      <p class="section-subtitle">Master the 5-day SSB process — from Screening to Conference</p>
+    </div>
+    <div class="ssb-layout">
+      <div class="ssb-tabs">
+        <button class="tab-btn active" onclick="showSSBTab('stages')">📋 Stages</button>
+        <button class="tab-btn" onclick="showSSBTab('olq')">⭐ OLQs</button>
+        <button class="tab-btn" onclick="showSSBTab('tips')">💡 Tips</button>
+      </div>
+      <div id="ssbContent" class="ssb-content"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING SECTION -->
+<section id="learning" class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Personalized Learning</h2>
+      <p class="section-subtitle">Get a custom study plan and track your preparation</p>
+    </div>
+    <div class="learning-layout">
+      <div class="plan-selector">
+        <h3>Get Your Study Plan</h3>
+        <div class="plan-btns">
+          <button class="plan-btn" onclick="loadStudyPlan('cds')">⚔️ CDS Plan</button>
+          <button class="plan-btn" onclick="loadStudyPlan('nda')">🛡️ NDA Plan</button>
+          <button class="plan-btn" onclick="loadStudyPlan('afcat')">✈️ AFCAT Plan</button>
+        </div>
+        <div id="studyPlanContent"></div>
+      </div>
+      <div class="daily-challenge-box">
+        <h3>🎯 Daily Challenge</h3>
+        <div id="dailyChallenge"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+        <p>Helping aspirants crack defence exams and serve the nation.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Exams</h4>
+        <ul>
+          <li><a href="#exams">CDS</a></li>
+          <li><a href="#exams">AFCAT</a></li>
+          <li><a href="#exams">NDA</a></li>
+          <li><a href="#exams">Navy</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Prepare</h4>
+        <ul>
+          <li><a href="#pyq">PYQ Practice</a></li>
+          <li><a href="#ssb">SSB Prep</a></li>
+          <li><a href="#learning">Study Plans</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
