@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Material — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="studymaterial.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
+    <li><a href="progress.html" class="nav-link">Progress</a></li>
+    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link active">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<section class="sm-hero">
+  <div class="sm-hero-content">
+    <div class="hero-badge">📚 Comprehensive Study Material</div>
+    <h1 class="hero-title">Study <span class="highlight">Material</span></h1>
+    <p class="hero-subtitle">Complete reference notes for CDS English, Mathematics, GK, and SSB</p>
+  </div>
+</section>
+
+<div class="container sm-main">
+  <!-- Subject selector -->
+  <div class="sm-subject-nav" id="smSubjectNav"></div>
+
+  <!-- Content area -->
+  <div class="sm-content-area" id="smContentArea"></div>
+</div>
+
+<footer class="footer" style="margin-top:4rem">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="studymaterial.js"></script>
+</body>
+</html>

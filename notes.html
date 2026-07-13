@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes & Bookmarks — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="notes.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
+    <li><a href="progress.html" class="nav-link">Progress</a></li>
+    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+    <li><a href="notes.html" class="nav-link active">Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<section class="notes-hero">
+  <div class="notes-hero-content">
+    <div class="hero-badge">📓 Personal Study Space</div>
+    <h1 class="hero-title">Notes & <span class="highlight">Bookmarks</span></h1>
+    <p class="hero-subtitle">Save personal notes by subject and bookmark questions for revision</p>
+  </div>
+</section>
+
+<div class="container notes-main">
+
+  <!-- TAB NAV -->
+  <div class="notes-tabs">
+    <button class="ntab active" onclick="showNotesTab('notes',this)">📓 My Notes</button>
+    <button class="ntab" onclick="showNotesTab('bookmarks',this)">🔖 Bookmarks</button>
+  </div>
+
+  <!-- NOTES TAB -->
+  <div id="tab-notes" class="ntab-content">
+    <div class="subject-tabs-row">
+      <button class="snote-tab active" onclick="switchNoteSubject('English',this)">English</button>
+      <button class="snote-tab" onclick="switchNoteSubject('Mathematics',this)">Mathematics</button>
+      <button class="snote-tab" onclick="switchNoteSubject('General Knowledge',this)">GK</button>
+      <button class="snote-tab" onclick="switchNoteSubject('SSB',this)">SSB</button>
+      <button class="snote-tab" onclick="switchNoteSubject('General',this)">General</button>
+    </div>
+
+    <div class="notes-editor-area">
+      <div class="notes-toolbar">
+        <span class="notes-subject-label" id="notesSubjectLabel">English Notes</span>
+        <div class="notes-actions">
+          <button class="btn-note-action" onclick="saveNote()">💾 Save</button>
+          <button class="btn-note-action" onclick="exportNotes()">⬇️ Export</button>
+          <button class="btn-note-action danger" onclick="clearNote()">🗑️ Clear</button>
+        </div>
+      </div>
+      <textarea class="notes-textarea" id="notesTextarea" placeholder="Write your notes here...&#10;&#10;Tips:&#10;• Use bullet points for quick revision&#10;• Note formulas, dates, and key facts&#10;• Highlight important terms"></textarea>
+      <div class="notes-meta" id="notesMeta">Unsaved</div>
+    </div>
+
+    <div class="saved-notes-list" id="savedNotesList"></div>
+  </div>
+
+  <!-- BOOKMARKS TAB -->
+  <div id="tab-bookmarks" class="ntab-content hidden">
+    <div class="bookmarks-header">
+      <h3>Saved Questions</h3>
+      <button class="btn-note-action" onclick="exportBookmarks()">⬇️ Export Bookmarks</button>
+    </div>
+    <div id="bookmarksContainer"></div>
+    <div class="bookmark-help">
+      <p>💡 You can bookmark questions from the <a href="cds.html">CDS Prep</a> and <a href="mocktest.html">Mock Test</a> pages using the bookmark button on each question.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="notes.js"></script>
+</body>
+</html>

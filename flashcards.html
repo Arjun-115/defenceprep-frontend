@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flashcards — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="flashcards.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
+    <li><a href="progress.html" class="nav-link">Progress</a></li>
+    <li><a href="flashcards.html" class="nav-link active">Flashcards</a></li>
+    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<section class="fc-hero">
+  <div class="fc-hero-content">
+    <div class="hero-badge">🃏 Rapid Revision</div>
+    <h1 class="hero-title">Flashcard <span class="highlight">Mode</span></h1>
+    <p class="hero-subtitle">Flip cards, swipe to rate your knowledge, master key concepts fast</p>
+  </div>
+</section>
+
+<!-- TOPIC PICKER -->
+<div id="topicPicker" class="container topic-picker">
+  <div class="tp-grid" id="topicGrid"></div>
+</div>
+
+<!-- FLASHCARD SESSION -->
+<div id="fcSession" class="fc-session hidden">
+  <div class="fc-header">
+    <button class="btn-back" onclick="backToTopics()">← Back</button>
+    <div class="fc-topic-name" id="fcTopicName">Vocabulary</div>
+    <div class="fc-stats">
+      <span class="fc-know" id="knowCount">✅ 0</span>
+      <span class="fc-dontknow" id="dontKnowCount">❌ 0</span>
+    </div>
+  </div>
+
+  <div class="fc-progress-bar">
+    <div class="fc-progress-fill" id="fcProgressFill"></div>
+  </div>
+  <div class="fc-progress-label" id="fcProgressLabel">Card 1 of 50</div>
+
+  <div class="fc-card-container">
+    <div class="fc-card" id="fcCard" onclick="flipCard()">
+      <div class="fc-card-inner" id="fcCardInner">
+        <div class="fc-card-front">
+          <div class="fc-card-label">TERM</div>
+          <div class="fc-card-text" id="fcFrontText"></div>
+          <div class="fc-flip-hint">Tap to flip ↩</div>
+        </div>
+        <div class="fc-card-back">
+          <div class="fc-card-label">DEFINITION</div>
+          <div class="fc-card-text" id="fcBackText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-actions" id="fcActions">
+    <button class="fc-btn-dontknow" onclick="swipeCard('dontknow')">❌ Don't Know</button>
+    <button class="fc-btn-flip" onclick="flipCard()">↩ Flip</button>
+    <button class="fc-btn-know" onclick="swipeCard('know')">✅ Know It</button>
+  </div>
+
+  <div id="fcComplete" class="fc-complete hidden">
+    <div class="fc-complete-icon">🎉</div>
+    <h2 class="fc-complete-title">Deck Complete!</h2>
+    <div class="fc-complete-stats" id="fcCompleteStats"></div>
+    <div class="fc-complete-actions">
+      <button class="btn btn-primary" onclick="restartDeck()">🔄 Restart</button>
+      <button class="btn btn-outline" onclick="reviewWeak()">⚠️ Review Unknown</button>
+      <button class="btn btn-outline" onclick="backToTopics()">← All Topics</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="flashcards.js"></script>
+</body>
+</html>

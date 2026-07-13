@@ -246,10 +246,32 @@ async function loadStudyPlan(examId) {
 }
 
 async function loadDailyChallenge() {
+  // First try current affairs API
+  try {
+    const res = await fetch(`${API}/currentaffairs/today`);
+    const q = await res.json();
+    if (q && q.question) {
+      document.getElementById('dailyChallenge').innerHTML = `
+        <div style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem">📰 ${q.category} · ${q.date}</div>
+        <div class="challenge-question">${q.question}</div>
+        <div class="challenge-options" id="challengeOpts">
+          ${q.options.map(opt => `
+            <button class="challenge-option" onclick="answerChallengeDC('${opt.charAt(0)}', '${q.answer}', this, '${(q.explanation||'').replace(/'/g,"\\'")}')">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="challengeExp" class="pyq-explanation hidden"></div>
+        <div style="margin-top:0.8rem;font-size:0.8rem;color:#666">Source: ${q.source || 'DefencePrep AI'}</div>
+      `;
+      return;
+    }
+  } catch(e) {}
+
+  // Fallback to learning daily challenge
   try {
     const res = await fetch(`${API}/learning/daily-challenge`);
     const q = await res.json();
-    let answered = false;
     document.getElementById('dailyChallenge').innerHTML = `
       <div class="challenge-question">${q.question}</div>
       <div class="challenge-options" id="challengeOpts">
@@ -265,6 +287,18 @@ async function loadDailyChallenge() {
   } catch (e) {
     document.getElementById('dailyChallenge').innerHTML = '<p style="color:#888">Could not load challenge.</p>';
   }
+}
+
+function answerChallengeDC(selectedLetter, correctLetter, btn, explanation) {
+  const opts = document.getElementById('challengeOpts');
+  opts.querySelectorAll('.challenge-option').forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim().charAt(0) === correctLetter) b.classList.add('correct');
+  });
+  if (selectedLetter !== correctLetter) btn.classList.add('wrong');
+  const exp = document.getElementById('challengeExp');
+  exp.textContent = '💡 ' + explanation;
+  exp.classList.remove('hidden');
 }
 
 function answerChallenge(selected, correct, btn, explanation) {

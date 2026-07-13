@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Progress — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="progress.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
+    <li><a href="progress.html" class="nav-link active">Progress</a></li>
+    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<section class="progress-hero">
+  <div class="progress-hero-content">
+    <div class="hero-badge">📊 Your Learning Journey</div>
+    <h1 class="hero-title">Progress <span class="highlight">Tracker</span></h1>
+    <p class="hero-subtitle">Track your study streaks, topic mastery, and weekly performance</p>
+  </div>
+</section>
+
+<div class="container progress-main">
+
+  <!-- Top Stats Row -->
+  <div class="stats-row" id="statsRow"></div>
+
+  <!-- Two-column layout -->
+  <div class="progress-grid">
+
+    <!-- LEFT: Weekly Chart + Mock Tests -->
+    <div>
+      <div class="progress-card">
+        <div class="card-title">📈 Weekly Accuracy (Last 7 Days)</div>
+        <div class="weekly-chart" id="weeklyChart"></div>
+        <div class="chart-labels" id="chartLabels"></div>
+      </div>
+
+      <div class="progress-card">
+        <div class="card-title">📝 Mock Test History</div>
+        <div id="mockTestHistory"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Topics + Streak -->
+    <div>
+      <div class="progress-card streak-card">
+        <div class="streak-icon">🔥</div>
+        <div class="streak-number" id="streakNumber">0</div>
+        <div class="streak-label">Day Streak</div>
+        <div class="streak-msg" id="streakMsg">Start studying to build your streak!</div>
+      </div>
+
+      <div class="progress-card">
+        <div class="card-title">✅ Topics Mastered</div>
+        <div id="masteredTopics"></div>
+      </div>
+
+      <div class="progress-card">
+        <div class="card-title">⚠️ Topics Needing Work</div>
+        <div id="weakTopics"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Accuracy Table -->
+  <div class="progress-card" style="margin-top:1.5rem">
+    <div class="card-title">📋 All Topics — Accuracy Breakdown</div>
+    <div class="topic-filter-tabs">
+      <button class="tftab active" onclick="filterTopics('all',this)">All</button>
+      <button class="tftab" onclick="filterTopics('English',this)">English</button>
+      <button class="tftab" onclick="filterTopics('Mathematics',this)">Mathematics</button>
+      <button class="tftab" onclick="filterTopics('GK',this)">General Knowledge</button>
+    </div>
+    <div id="topicTable"></div>
+  </div>
+
+  <!-- Actions -->
+  <div style="text-align:center;margin-top:2rem;margin-bottom:3rem">
+    <button class="btn btn-outline" style="color:var(--text);border-color:var(--border)" onclick="resetProgress()">🗑️ Reset Progress</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="progress.js"></script>
+</body>
+</html>

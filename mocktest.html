@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CDS Mock Test — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mocktest.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="mocktest.html" class="nav-link active">Mock Test</a></li>
+    <li><a href="progress.html" class="nav-link">Progress</a></li>
+    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
+    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- SETUP SCREEN -->
+<div id="setupScreen" class="setup-screen">
+  <div class="setup-card">
+    <div class="setup-icon">📝</div>
+    <h1 class="setup-title">CDS Full Mock Test</h1>
+    <p class="setup-subtitle">Simulate the real CDS exam with 340 questions across 3 subjects</p>
+    <div class="setup-info-grid">
+      <div class="setup-info-item"><span class="sinfo-label">English</span><span class="sinfo-val">120 Questions</span></div>
+      <div class="setup-info-item"><span class="sinfo-label">GK</span><span class="sinfo-val">120 Questions</span></div>
+      <div class="setup-info-item"><span class="sinfo-label">Maths</span><span class="sinfo-val">100 Questions</span></div>
+      <div class="setup-info-item"><span class="sinfo-label">Duration</span><span class="sinfo-val">2 Hours</span></div>
+      <div class="setup-info-item"><span class="sinfo-label">Marking</span><span class="sinfo-val">+1 / -0.33</span></div>
+      <div class="setup-info-item"><span class="sinfo-label">Max Score</span><span class="sinfo-val">340</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="startTest()" style="font-size:1.1rem;padding:14px 40px;margin-top:1rem">
+      🚀 Start Mock Test
+    </button>
+    <p style="color:#888;font-size:0.85rem;margin-top:1rem">⚠️ Once started, the timer cannot be paused</p>
+  </div>
+</div>
+
+<!-- TEST SCREEN -->
+<div id="testScreen" class="test-screen hidden">
+  <!-- Top bar -->
+  <div class="test-topbar">
+    <div class="test-brand">🛡️ CDS Mock Test</div>
+    <div class="timer-display" id="timerDisplay">2:00:00</div>
+    <button class="btn btn-primary" onclick="confirmSubmit()" style="padding:8px 20px">Submit Test</button>
+  </div>
+
+  <!-- Subject tabs -->
+  <div class="subject-tabs">
+    <button class="stab active" id="stab-english" onclick="switchSubject('English')">📝 English (120)</button>
+    <button class="stab" id="stab-gk" onclick="switchSubject('General Knowledge')">🌍 GK (120)</button>
+    <button class="stab" id="stab-maths" onclick="switchSubject('Elementary Mathematics')">📐 Maths (100)</button>
+  </div>
+
+  <div class="test-layout">
+    <!-- Question area -->
+    <div class="question-area" id="questionArea"></div>
+
+    <!-- Question palette -->
+    <div class="palette-panel">
+      <div class="palette-header">Question Palette</div>
+      <div class="palette-legend">
+        <span class="legend-dot green"></span>Answered
+        <span class="legend-dot red" style="margin-left:0.8rem"></span>Marked
+        <span class="legend-dot grey" style="margin-left:0.8rem"></span>Unseen
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="palette-summary" id="paletteSummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="resultsScreen" class="results-screen hidden">
+  <div class="results-container">
+    <div class="results-header">
+      <div class="results-icon">🏆</div>
+      <h1 class="results-title">Test Completed!</h1>
+      <p class="results-subtitle">Here's your detailed scorecard</p>
+    </div>
+    <div id="scorecardContent"></div>
+    <div class="results-actions">
+      <button class="btn btn-primary" onclick="retakeTest()">🔄 Retake Test</button>
+      <a href="progress.html" class="btn btn-outline">📊 View Progress</a>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Submit Modal -->
+<div id="submitModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeSubmitModal()"></div>
+  <div class="modal-box" style="text-align:center;max-width:400px">
+    <h3 style="color:var(--olive-dark);font-family:Rajdhani,sans-serif;font-size:1.6rem;margin-bottom:1rem">Submit Test?</h3>
+    <p id="submitModalMsg" style="color:var(--text-light);margin-bottom:1.5rem"></p>
+    <div style="display:flex;gap:1rem;justify-content:center">
+      <button class="btn btn-primary" onclick="finalSubmit()">Yes, Submit</button>
+      <button class="btn btn-outline" style="color:var(--text);border-color:var(--border)" onclick="closeSubmitModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="mocktest.js"></script>
+</body>
+</html>
