@@ -1,0 +1,37 @@
+/* freenotes.css */
+.fn-hero { background: linear-gradient(135deg, #0d1b2a 0%, #1a2a0a 100%); padding: 5rem 2rem 3rem; text-align: center; }
+.fn-search-wrap { margin-top: 1.5rem; }
+.fn-search { background: #1a2a0a; border: 1px solid var(--gold); color: white; padding: 12px 20px; border-radius: 30px; font-size: 1rem; width: 100%; max-width: 500px; outline: none; }
+.fn-search:focus { box-shadow: 0 0 0 3px rgba(212,175,55,0.2); }
+.fn-main { padding: 2rem 1rem; }
+.fn-tab-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+.fn-tab { background: #1a2a0a; border: 1px solid #2a3a1a; color: #aaa; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+.fn-tab.active { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 700; }
+.fn-subject { }
+.fn-subject-title { font-family: Rajdhani, sans-serif; font-size: 1.5rem; color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.fn-accordion { border: 1px solid #2a3a1a; border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; }
+.fn-acc-header { background: #1a2a0a; padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: #ddd; font-weight: 600; user-select: none; }
+.fn-acc-header:hover { background: #243510; }
+.fn-acc-header.open { color: var(--gold); border-bottom: 1px solid #2a3a1a; }
+.fn-acc-arrow { font-size: 0.75rem; transition: transform 0.2s; }
+.fn-acc-header.open .fn-acc-arrow { transform: rotate(180deg); }
+.fn-acc-body { display: none; padding: 1.25rem; background: #0f1a08; color: #ccc; line-height: 1.7; font-size: 0.9rem; }
+.fn-acc-body.open { display: block; }
+.fn-acc-body table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+.fn-acc-body th { background: #1a2a0a; color: var(--gold); padding: 8px 10px; text-align: left; font-size: 0.85rem; }
+.fn-acc-body td { padding: 7px 10px; border-bottom: 1px solid #1a2a0a; font-size: 0.85rem; }
+.fn-acc-body td:first-child { font-weight: 600; color: #e8d48a; }
+.fn-acc-body ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+.fn-acc-body li { margin-bottom: 0.35rem; }
+.fn-acc-body h4 { color: var(--gold-light); margin: 1rem 0 0.5rem; }
+.formula-box { background: #1a2a0a; border: 1px solid #2a3a1a; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.35rem 0; }
+.formula-name { font-size: 0.78rem; color: #888; }
+.formula-val { color: #e8d48a; font-size: 0.95rem; font-family: monospace; }
+.fn-print-btn { background: none; border: 1px solid #3a5020; color: var(--gold-light); padding: 5px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; float: right; }
+.fn-print-btn:hover { background: #2a3a1a; }
+.fn-search-results { background: #1a2a0a; border: 1px solid #2a3a1a; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+.fn-sr-item { padding: 0.75rem; border-bottom: 1px solid #2a3a1a; }
+.fn-sr-item:last-child { border-bottom: none; }
+.fn-sr-subject { font-size: 0.75rem; color: var(--gold); margin-bottom: 0.25rem; }
+.fn-sr-title { color: white; font-weight: 600; font-size: 0.9rem; }
+.fn-sr-snippet { color: #888; font-size: 0.82rem; margin-top: 0.25rem; }

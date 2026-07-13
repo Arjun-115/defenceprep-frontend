@@ -6,6 +6,36 @@ let currentSubject = '';
 let currentTopic = '';
 let quizMode = false;
 let userAnswers = {};  // qid -> selected
+let showUnansweredOnly = false;
+
+// ===== PROGRESS TRACKING =====
+function getAnsweredSet() {
+  try { return new Set(JSON.parse(localStorage.getItem('defenceprep_answered') || '[]')); }
+  catch(e) { return new Set(); }
+}
+function markAnswered(qid) {
+  const s = getAnsweredSet();
+  s.add(qid);
+  localStorage.setItem('defenceprep_answered', JSON.stringify([...s]));
+}
+function clearProgress() {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  localStorage.removeItem('defenceprep_answered');
+  userAnswers = {};
+  renderQuestions(filteredQuestions, false);
+}
+function toggleUnanswered() {
+  showUnansweredOnly = !showUnansweredOnly;
+  const btn = document.getElementById('unansweredBtn');
+  if (btn) btn.textContent = showUnansweredOnly ? 'Show All' : 'Show Unanswered';
+  applyClientFilter();
+}
+function applyClientFilter() {
+  if (!showUnansweredOnly) { renderQuestions(filteredQuestions, false); return; }
+  const answered = getAnsweredSet();
+  const unanswered = filteredQuestions.filter(q => !answered.has(q.id));
+  renderQuestions(unanswered, false);
+}
 
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', async () => {
@@ -35,7 +65,7 @@ async function loadQuestions(subject = '', topic = '', year = '', paper = '') {
     const data = await res.json();
     allQuestions = data.questions;
     filteredQuestions = allQuestions;
-    renderQuestions(filteredQuestions);
+    applyClientFilter();
     buildTopicSidebar();
     document.getElementById('filterResult').textContent =
       `${data.total} question${data.total !== 1 ? 's' : ''} found`;
@@ -166,10 +196,11 @@ function renderQuestions(questions, showAnswers = false) {
       '<p style="color:#666;padding:2rem;text-align:center">No questions found for this filter.</p>';
     return;
   }
-
+  const answered = getAnsweredSet();
   const html = questions.map((q, idx) => {
-    const answered = userAnswers[q.id] !== undefined;
-    const cardClass = answered
+    const answeredNow = userAnswers[q.id] !== undefined;
+    const doneGlobally = answered.has(q.id);
+    const cardClass = answeredNow
       ? (userAnswers[q.id] === q.answer ? 'answered correct-card' : 'answered wrong-card')
       : '';
 
@@ -181,23 +212,24 @@ function renderQuestions(questions, showAnswers = false) {
           <span class="q-badge badge-topic">${q.topic}</span>
           ${!currentSubject ? `<span class="q-badge badge-subject">${q.subject}</span>` : ''}
           <span class="q-number">Q${idx + 1}</span>
+          ${doneGlobally && !answeredNow ? '<span class="done-badge">✅ Done</span>' : ''}
         </div>
         <div class="q-text">${q.question}</div>
         <div class="q-options">
           ${q.options.map(opt => {
             let cls = '';
-            if (answered || showAnswers) {
+            if (answeredNow || showAnswers) {
               if (opt === q.answer) cls = 'correct';
               else if (opt === userAnswers[q.id]) cls = 'wrong';
             }
             return `<button class="q-option ${cls}" 
-              ${answered || showAnswers ? 'disabled' : ''}
+              ${answeredNow || showAnswers ? 'disabled' : ''}
               onclick="selectAnswer(${q.id}, '${opt.replace(/'/g,"\\'")}', '${q.answer.replace(/'/g,"\\'")}', this)">
               ${opt}
             </button>`;
           }).join('')}
         </div>
-        ${(answered || showAnswers) ? `<div class="q-explanation">💡 ${q.explanation}</div>` : ''}
+        ${(answeredNow || showAnswers) ? `<div class="q-explanation">💡 ${q.explanation}</div>` : ''}
       </div>`;
   }).join('');
 
@@ -209,6 +241,7 @@ function selectAnswer(qid, selected, correct, btn) {
   if (userAnswers[qid] !== undefined) return;
 
   userAnswers[qid] = selected;
+  markAnswered(qid);  // save to localStorage
 
   const card = document.getElementById(`qcard-${qid}`);
   card.classList.add('answered');
@@ -232,6 +265,10 @@ function selectAnswer(qid, selected, correct, btn) {
     exp.textContent = '💡 ' + q.explanation;
     card.appendChild(exp);
   }
+
+  // Remove done badge if present (just answered now)
+  const doneBadge = card.querySelector('.done-badge');
+  if (doneBadge) doneBadge.remove();
 
   // Update answered count
   if (quizMode) {
@@ -259,6 +296,9 @@ function startQuizMode() {
 
 function submitQuiz() {
   if (filteredQuestions.length === 0) return;
+
+  // Mark all attempted questions as done
+  Object.keys(userAnswers).forEach(qid => markAnswered(parseInt(qid)));
 
   const total = filteredQuestions.length;
   const correct = filteredQuestions.filter(q => userAnswers[q.id] === q.answer).length;

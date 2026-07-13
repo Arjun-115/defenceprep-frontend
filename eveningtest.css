@@ -1,0 +1,46 @@
+/* eveningtest.css */
+.et-hero { background: linear-gradient(135deg, #0d1b2a 0%, #1a2a0a 100%); padding: 5rem 2rem 3rem; text-align: center; }
+.et-today-info { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+.et-today-badge { background: rgba(212,175,55,0.15); border: 1px solid var(--gold); border-radius: 20px; padding: 8px 18px; font-size: 0.9rem; color: var(--gold); }
+.streak-banner { margin-top: 1rem; font-size: 1.1rem; color: #ff9d4d; font-weight: 600; }
+.et-main { padding: 2rem 1rem; }
+.et-start-screen { display: flex; justify-content: center; }
+.et-start-card { background: #1a2a0a; border: 1px solid #2a3a1a; border-radius: 16px; padding: 2.5rem; max-width: 520px; width: 100%; text-align: center; }
+.et-topic-card { background: linear-gradient(135deg, #243510, #1a2a0a); border: 1px solid var(--gold); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.et-topic-label { color: #888; font-size: 0.82rem; margin-bottom: 0.5rem; }
+.et-topic-name { font-family: Rajdhani, sans-serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+.et-topic-desc { color: #aaa; font-size: 0.88rem; margin-top: 0.5rem; }
+.et-yesterday { color: #888; font-size: 0.9rem; margin-bottom: 1rem; }
+.et-start-btn { padding: 14px 32px; font-size: 1rem; }
+
+/* QUIZ */
+.et-quiz-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #1a2a0a; border-radius: 12px; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+.et-timer { font-family: Rajdhani, sans-serif; font-size: 1.4rem; color: var(--gold); font-weight: 700; }
+.et-timer.urgent { color: #f87171; animation: pulse 1s infinite; }
+.et-progress-text { color: #aaa; font-size: 0.9rem; }
+.et-score-live { color: #4ade80; font-size: 0.9rem; }
+.et-progress-bar { height: 6px; background: #2a3a1a; border-radius: 3px; margin-bottom: 1.5rem; }
+.et-progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.3s; }
+.et-question-area { background: #1a2a0a; border: 1px solid #2a3a1a; border-radius: 12px; padding: 2rem; margin-bottom: 1rem; }
+.et-q-text { color: white; font-size: 1.05rem; margin-bottom: 1.25rem; line-height: 1.5; }
+.et-q-meta { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.et-q-options { display: grid; gap: 0.5rem; }
+.et-opt { background: #0f1a08; border: 1px solid #2a3a1a; color: #ccc; padding: 11px 16px; border-radius: 8px; text-align: left; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+.et-opt:hover:not(:disabled) { border-color: var(--gold-light); color: white; }
+.et-opt.correct { background: rgba(74,222,128,0.15); border-color: #4ade80; color: #4ade80; }
+.et-opt.wrong { background: rgba(248,113,113,0.15); border-color: #f87171; color: #f87171; }
+.et-opt.selected-unanswered { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.1); }
+.et-nav-row { display: flex; gap: 1rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+/* SCORE */
+.et-score-card { background: #1a2a0a; border: 1px solid var(--gold); border-radius: 20px; padding: 2.5rem; max-width: 680px; margin: 0 auto; text-align: center; }
+.et-score-big { font-family: Rajdhani, sans-serif; font-size: 5rem; color: var(--gold); font-weight: 700; line-height: 1; }
+.et-score-msg { color: #ccc; font-size: 1.1rem; margin: 0.75rem 0; }
+.et-comparison { color: #888; font-size: 0.9rem; padding: 0.5rem 1rem; background: #0f1a08; border-radius: 8px; display: inline-block; margin: 0.5rem 0; }
+.et-streak-display { color: #ff9d4d; font-size: 1.2rem; font-weight: 600; margin: 0.75rem 0; }
+.et-review { text-align: left; margin-top: 1.5rem; border-top: 1px solid #2a3a1a; padding-top: 1rem; }
+.et-review-item { padding: 0.75rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.88rem; }
+.et-review-item.correct-r { background: rgba(74,222,128,0.08); border-left: 3px solid #4ade80; }
+.et-review-item.wrong-r { background: rgba(248,113,113,0.08); border-left: 3px solid #f87171; }
+.et-review-item.skip-r { background: rgba(150,150,150,0.08); border-left: 3px solid #666; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }

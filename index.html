@@ -19,13 +19,13 @@
     <li><a href="#home" class="nav-link active">Home</a></li>
     <li><a href="#exams" class="nav-link">Exams</a></li>
     <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="currentaffairs.html" class="nav-link">📰 Current Affairs</a></li>
+    <li><a href="eveningtest.html" class="nav-link">🌙 Evening Test</a></li>
     <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
-    <li><a href="progress.html" class="nav-link">Progress</a></li>
-    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
-    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
+    <li><a href="ssbtest.html" class="nav-link">🎖️ SSB Tests</a></li>
     <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
     <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
-    <li><a href="admin.html" class="nav-link" style="color:var(--gold)">⚙️ Admin</a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleMenu()">☰</button>
 </nav>
@@ -46,6 +46,20 @@
       <div class="stat"><span class="stat-num">650+</span><span class="stat-label">PYQ Questions</span></div>
       <div class="stat"><span class="stat-num">15</span><span class="stat-label">OLQs Covered</span></div>
       <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Forever</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFICATIONS SECTION -->
+<section class="notifications-section">
+  <div class="container">
+    <div class="notif-ticker-wrap">
+      <span class="notif-label">🔔 LATEST</span>
+      <div class="ticker-track" id="notifTicker">Loading...</div>
+      <button class="notif-expand-btn" onclick="toggleNotifPanel()">▼ All</button>
+    </div>
+    <div id="notifPanel" class="notif-panel hidden" id="notifList">
+      <div id="notifList"></div>
     </div>
   </div>
 </section>
@@ -181,5 +195,41 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script>
+// Notifications ticker
+(async function loadNotifications() {
+  const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
+  const defaults = [
+    "CDS II 2024 notification released by UPSC",
+    "975+ PYQs now available across all subjects",
+    "SSB preparation module updated with latest OLQ guide"
+  ];
+  try {
+    const res = await fetch(`${API}/admin/public/notifications`);
+    const data = await res.json();
+    const notifs = (data.notifications || []).map(n => n.text);
+    renderTicker(notifs.length ? notifs : defaults);
+    renderNotifList(data.notifications || []);
+  } catch(e) { renderTicker(defaults); }
+})();
+function renderTicker(msgs) {
+  const t = document.getElementById('notifTicker');
+  if (!t) return;
+  t.innerHTML = msgs.map(m => `<span class="ticker-item">🔔 ${m}</span>`).join('<span class="ticker-sep"> &nbsp;|&nbsp; </span>');
+}
+function renderNotifList(items) {
+  const el = document.getElementById('notifList');
+  if (!el || !items.length) return;
+  el.innerHTML = items.map(n => `<div class="notif-item"><span class="notif-badge notif-${n.type||'update'}">${(n.type||'update').toUpperCase()}</span><span>${n.text}</span><span class="notif-date">${n.date||''}</span></div>`).join('');
+}
+function toggleNotifPanel() {
+  document.getElementById('notifPanel').classList.toggle('hidden');
+}
+</script>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') window.location.href = 'admin.html';
+});
+</script>
 </body>
 </html>

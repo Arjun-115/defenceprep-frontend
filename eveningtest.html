@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evening Test — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="cds.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">PYQ</a></li>
+    <li><a href="eveningtest.html" class="nav-link active">Evening Test</a></li>
+    <li><a href="mentor.html" class="nav-link">AI Mentor</a></li>
+  </ul>
+</nav>
+
+<section class="cds-hero">
+  <div class="cds-hero-content">
+    <div class="hero-badge" id="todayBadge">📅 Loading today's test...</div>
+    <h1 class="hero-title">🌆 Evening <span class="highlight">Daily Test</span></h1>
+    <p class="hero-subtitle">20 questions · 30 minutes · New test every day · Build your streak</p>
+    <div class="cds-stats">
+      <div class="cds-stat"><span class="stat-num" id="streakNum">0</span><span class="stat-label">Day Streak 🔥</span></div>
+      <div class="cds-stat"><span class="stat-num" id="totalTestsNum">0</span><span class="stat-label">Tests Taken</span></div>
+      <div class="cds-stat"><span class="stat-num" id="avgScoreNum">—</span><span class="stat-label">Avg Score</span></div>
+      <div class="cds-stat"><span class="stat-num" id="todayStatusNum">—</span><span class="stat-label">Today</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding:2rem 0;background:var(--section-dark);min-height:60vh">
+  <!-- SETUP -->
+  <div id="etSetup">
+    <div class="assess-setup" style="max-width:600px;margin:0 auto">
+      <h3>Today's Test</h3>
+      <div id="todayInfo" style="margin-bottom:1.5rem"></div>
+      <div id="alreadyDone" class="hidden" style="background:rgba(63,185,80,0.1);border:1px solid rgba(63,185,80,0.3);border-radius:8px;padding:1rem;margin-bottom:1rem;color:#6fd888">
+        ✅ You've already completed today's test! Come back tomorrow for a new one.
+        <button class="btn btn-outline" onclick="showHistory()" style="margin-top:0.8rem;font-size:0.85rem;display:block">View My History</button>
+      </div>
+      <button class="btn btn-primary" id="startEtBtn" onclick="startEveningTest()" style="font-size:1rem;padding:14px 32px">
+        🚀 Start Today's Test
+      </button>
+    </div>
+    <!-- HISTORY -->
+    <div id="historySection" class="hidden" style="max-width:700px;margin:2rem auto">
+      <h3 style="color:white;font-family:Rajdhani,sans-serif;margin-bottom:1rem">📊 Test History</h3>
+      <div id="historyContent"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="etQuiz" class="hidden">
+    <div style="max-width:800px;margin:0 auto">
+      <div class="assess-progress-bar"><div class="assess-progress-fill" id="etProgress"></div></div>
+      <div class="assess-meta">
+        <span id="etQCounter">Q 1/20</span>
+        <span id="etTimer" class="timer">⏱ 30:00</span>
+        <span id="etCorrect">✅ 0 correct</span>
+      </div>
+      <div id="etQuestion"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="etResults" class="hidden" style="max-width:700px;margin:0 auto"></div>
+</div>
+
+<footer class="footer" style="margin-top:0">
+  <div class="container"><div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div></div>
+</footer>
+<script src="config.js"></script>
+<script src="eveningtest.js"></script>
+</body>
+</html>

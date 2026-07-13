@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Current Affairs — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .ca-hero{min-height:32vh;background:linear-gradient(135deg,#0d1a2e,#1a2e1a,#1a1e10);display:flex;align-items:center;justify-content:center;padding:100px 2rem 2rem;text-align:center}
+    .ca-filter{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center}
+    .ca-filter select,.ca-filter input{padding:9px 14px;border-radius:7px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#ccc;font-size:.88rem}
+    .ca-card{background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin-bottom:1.2rem;overflow:hidden}
+    .ca-card-header{padding:1rem 1.5rem;cursor:pointer;display:flex;align-items:flex-start;gap:1rem}
+    .ca-card-header:hover{background:rgba(255,255,255,0.03)}
+    .ca-date{color:#555;font-size:.78rem;white-space:nowrap;margin-top:.2rem}
+    .ca-headline{color:#e0e0e0;font-size:.95rem;font-weight:500;flex:1}
+    .ca-body{padding:0 1.5rem 1.5rem;display:none}
+    .ca-body.open{display:block}
+    .ca-question{color:#ddd;margin-bottom:1.2rem;line-height:1.6}
+    .ca-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .ca-option{padding:9px 14px;border-radius:7px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#bbb;cursor:pointer;font-size:.87rem;transition:all .15s;text-align:left}
+    .ca-option:hover:not(:disabled){border-color:var(--gold);color:var(--gold-light)}
+    .ca-option.correct{background:rgba(40,167,69,.15);border-color:#28a745;color:#6fd888}
+    .ca-option.wrong{background:rgba(220,53,69,.15);border-color:#dc3545;color:#f08090}
+    .ca-exp{margin-top:.8rem;padding:10px 14px;background:rgba(201,168,76,.07);border-left:3px solid var(--gold);color:#b0b0a0;font-size:.85rem;border-radius:0 8px 8px 0;display:none}
+    .today-banner{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:12px;padding:2rem;margin-bottom:2rem}
+    .ticker-wrap{background:rgba(0,0,0,.3);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:.6rem 0;overflow:hidden;position:relative;margin-bottom:2rem}
+    .ticker-text{display:inline-block;white-space:nowrap;animation:ticker 30s linear infinite;color:#aaa;font-size:.85rem}
+    @keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span><span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">PYQ</a></li>
+    <li><a href="currentaffairs.html" class="nav-link active">Current Affairs</a></li>
+    <li><a href="eveningtest.html" class="nav-link">Evening Test</a></li>
+    <li><a href="mentor.html" class="nav-link">AI Mentor</a></li>
+  </ul>
+</nav>
+
+<section class="ca-hero">
+  <div>
+    <div class="hero-badge">📰 Defence & Strategic Affairs 2023-2025</div>
+    <h1 class="hero-title">Daily <span class="highlight">Current Affairs</span></h1>
+    <p class="hero-subtitle">Stay updated with latest defence news and test your knowledge</p>
+  </div>
+</section>
+
+<div id="tickerBar" class="ticker-wrap">
+  <span class="ticker-text" id="tickerText">Loading current affairs...</span>
+</div>
+
+<div class="container" style="padding:2rem 0;background:var(--section-dark);min-height:60vh">
+  <div class="today-banner">
+    <div style="color:var(--gold-light);font-size:.82rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem">🎯 Today's Question</div>
+    <div id="todayQuestion">Loading...</div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <h2 style="color:white;font-family:Rajdhani,sans-serif;font-size:1.4rem">All Current Affairs</h2>
+    <div class="ca-filter">
+      <select id="catFilter" onchange="filterCA()">
+        <option value="">All Categories</option>
+        <option value="Defence">Defence</option>
+        <option value="Space">Space</option>
+        <option value="Politics">Politics</option>
+        <option value="International">International</option>
+        <option value="Science">Science</option>
+      </select>
+      <input type="text" id="caSearch" placeholder="Search..." oninput="filterCA()" style="min-width:200px"/>
+    </div>
+  </div>
+  <div id="caList">Loading...</div>
+</div>
+
+<footer class="footer" style="margin-top:0">
+  <div class="container"><div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div></div>
+</footer>
+<script src="config.js"></script>
+<script>
+const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
+let allCA = [];
+
+async function loadCA() {
+  try {
+    const [todayRes, allRes] = await Promise.all([
+      fetch(`${API}/currentaffairs/today`),
+      fetch(`${API}/currentaffairs/all`)
+    ]);
+    const today = await todayRes.json();
+    const allData = await allRes.json();
+    allCA = allData.questions || [];
+    renderTodayQ(today);
+    renderTicker();
+    renderAll(allCA);
+  } catch(e) {
+    document.getElementById('caList').innerHTML = '<p style="color:#f08090">Could not load. Backend not reachable.</p>';
+  }
+}
+
+function renderTodayQ(q) {
+  document.getElementById('todayQuestion').innerHTML = `
+    <div style="color:white;font-size:1rem;margin-bottom:1rem;line-height:1.6">${q.headline || q.question}</div>
+    <div style="color:#ccc;margin-bottom:1rem">${q.question}</div>
+    <div class="ca-options" style="max-width:500px">
+      ${q.options.map(opt => `<button class="ca-option" onclick="answerCA('${opt.replace(/'/g,"\\'")}','${q.answer?.replace(/'/g,"\\'")}',this,'${(q.explanation||'').replace(/'/g,"\\'")}',this.parentNode.nextElementSibling)">${opt}</button>`).join('')}
+    </div>
+    <div class="ca-exp" id="todayExp"></div>`;
+}
+
+function answerCA(sel, correct, btn, exp, expEl) {
+  btn.closest('.ca-options').querySelectorAll('.ca-option').forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim() === correct) b.classList.add('correct');
+  });
+  if (sel !== correct) btn.classList.add('wrong');
+  if (expEl) { expEl.textContent = '💡 ' + exp; expEl.style.display = 'block'; }
+}
+
+function renderTicker() {
+  const text = allCA.slice(0,10).map(q => `📌 ${q.headline || q.question}`).join('   •••   ');
+  document.getElementById('tickerText').textContent = text;
+}
+
+function renderAll(items) {
+  document.getElementById('caList').innerHTML = items.length ? items.map((q,i) => `
+    <div class="ca-card">
+      <div class="ca-card-header" onclick="toggleCA(${i})">
+        <div>
+          <span class="q-badge badge-topic" style="margin-bottom:.3rem;display:inline-block">${q.category||'Defence'}</span>
+          <div class="ca-headline">${q.headline || q.question}</div>
+          <div class="ca-date">${q.date || ''} · ${q.source || ''}</div>
+        </div>
+        <span style="color:#555;font-size:1.2rem;flex-shrink:0" id="caArrow${i}">▼</span>
+      </div>
+      <div class="ca-body" id="caBody${i}">
+        <div class="ca-question">${q.question}</div>
+        <div class="ca-options">
+          ${q.options.map(opt => `<button class="ca-option" onclick="answerCAInline(${i},'${opt.replace(/'/g,"\\'")}','${(q.answer||'').replace(/'/g,"\\'")}',this,'${(q.explanation||'').replace(/'/g,"\\'")}')">
+            ${opt}</button>`).join('')}
+        </div>
+        <div class="ca-exp" id="exp${i}"></div>
+      </div>
+    </div>`).join('') : '<p style="color:#555">No current affairs found.</p>';
+}
+
+function toggleCA(i) {
+  const body = document.getElementById(`caBody${i}`);
+  const arrow = document.getElementById(`caArrow${i}`);
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  body.style.display = open ? 'none' : 'block';
+  arrow.textContent = open ? '▼' : '▲';
+}
+
+function answerCAInline(i, sel, correct, btn, exp) {
+  btn.closest('.ca-options').querySelectorAll('.ca-option').forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim() === correct) b.classList.add('correct');
+  });
+  if (sel !== correct) btn.classList.add('wrong');
+  const expEl = document.getElementById(`exp${i}`);
+  expEl.textContent = '💡 ' + exp;
+  expEl.style.display = 'block';
+}
+
+function filterCA() {
+  const cat = document.getElementById('catFilter').value.toLowerCase();
+  const search = document.getElementById('caSearch').value.toLowerCase();
+  const filtered = allCA.filter(q =>
+    (!cat || (q.category||'').toLowerCase().includes(cat)) &&
+    (!search || (q.headline||q.question||'').toLowerCase().includes(search))
+  );
+  renderAll(filtered);
+}
+
+loadCA();
+</script>
+</body>
+</html>

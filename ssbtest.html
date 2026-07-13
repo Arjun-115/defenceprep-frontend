@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSB Psychology Tests — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="ssbtest.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">CDS PYQ</a></li>
+    <li><a href="ssbtest.html" class="nav-link active">SSB Tests</a></li>
+    <li><a href="mentor.html" class="nav-link">AI Mentor</a></li>
+  </ul>
+</nav>
+
+<section class="ssb-hero">
+  <div class="ssb-hero-content">
+    <div class="hero-badge">🎖️ Services Selection Board Preparation</div>
+    <h1 class="hero-title">SSB <span class="highlight">Psychology Tests</span></h1>
+    <p class="hero-subtitle">Simulate real SSB tests — TAT, WAT, SRT, PPDT — with timer and OLQ feedback</p>
+  </div>
+</section>
+
+<div class="ssb-test-nav container" style="padding-top:2rem">
+  <div class="test-cards-grid">
+    <div class="test-card" onclick="startTest('tat')">
+      <div class="test-icon">🖼️</div>
+      <div class="test-name">TAT</div>
+      <div class="test-full">Thematic Apperception Test</div>
+      <div class="test-desc">12 picture descriptions, 4 min each, write a story showing OLQs</div>
+      <div class="test-meta">12 images · 4 min each · Total 48 min</div>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%">Start TAT →</button>
+    </div>
+    <div class="test-card" onclick="startTest('wat')">
+      <div class="test-icon">💬</div>
+      <div class="test-name">WAT</div>
+      <div class="test-full">Word Association Test</div>
+      <div class="test-desc">60 words, 15 seconds each, write first sentence that comes to mind</div>
+      <div class="test-meta">60 words · 15 sec each · Total 15 min</div>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%">Start WAT →</button>
+    </div>
+    <div class="test-card" onclick="startTest('srt')">
+      <div class="test-icon">⚡</div>
+      <div class="test-name">SRT</div>
+      <div class="test-full">Situation Reaction Test</div>
+      <div class="test-desc">60 situations, 30 seconds each, write your natural reaction</div>
+      <div class="test-meta">60 situations · 30 sec each · Total 30 min</div>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%">Start SRT →</button>
+    </div>
+    <div class="test-card" onclick="startTest('ppdt')">
+      <div class="test-icon">👥</div>
+      <div class="test-name">PPDT</div>
+      <div class="test-full">Picture Perception & Description Test</div>
+      <div class="test-desc">Hazy picture, 30 sec observation, write story with characters</div>
+      <div class="test-meta">1 image · 30 sec view · 4 min write</div>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%">Start PPDT →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEST AREA -->
+<div id="testArea" class="container hidden" style="padding:2rem 0">
+  <div class="test-header">
+    <button class="btn btn-outline" onclick="exitTest()" style="font-size:0.85rem">← Exit Test</button>
+    <div id="testTitle" class="test-running-title"></div>
+    <div id="testTimer" class="test-timer">00:00</div>
+  </div>
+  <div id="testProgress" class="test-progress-bar"><div id="testProgressFill" class="test-progress-fill"></div></div>
+  <div id="testContent"></div>
+</div>
+
+<!-- RESULTS -->
+<div id="testResults" class="container hidden" style="padding:2rem 0"></div>
+
+<footer class="footer" style="margin-top:4rem">
+  <div class="container"><div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div></div>
+</footer>
+<script src="config.js"></script>
+<script src="ssbtest.js"></script>
+</body>
+</html>

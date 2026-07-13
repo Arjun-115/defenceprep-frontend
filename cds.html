@@ -21,10 +21,11 @@
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="index.html#exams" class="nav-link">All Exams</a></li>
     <li><a href="#" class="nav-link active">CDS Prep</a></li>
+    <li><a href="currentaffairs.html" class="nav-link">📰 Current Affairs</a></li>
+    <li><a href="eveningtest.html" class="nav-link">🌙 Evening Test</a></li>
     <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
-    <li><a href="progress.html" class="nav-link">Progress</a></li>
-    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
-    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
+    <li><a href="ssbtest.html" class="nav-link">🎖️ SSB Tests</a></li>
     <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
     <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
   </ul>
@@ -86,6 +87,8 @@
         <option value="II">Paper II</option>
       </select>
       <div class="filter-result" id="filterResult">Loading...</div>
+      <button class="btn btn-outline" id="unansweredBtn" onclick="toggleUnanswered()" style="font-size:0.85rem;padding:8px 14px">Show Unanswered</button>
+      <button class="btn btn-outline" onclick="clearProgress()" style="font-size:0.85rem;padding:8px 14px;border-color:#dc3545;color:#f08090">Reset Progress</button>
       <button class="btn btn-primary" onclick="startQuizMode()" id="quizModeBtn">🎯 Quiz Mode</button>
     </div>
 
@@ -122,5 +125,10 @@
 
 <script src="config.js"></script>
 <script src="cds.js"></script>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') window.location.href = 'admin.html';
+});
+</script>
 </body>
 </html>

@@ -20,10 +20,11 @@
   <ul class="nav-links">
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
+    <li><a href="currentaffairs.html" class="nav-link">📰 Current Affairs</a></li>
+    <li><a href="eveningtest.html" class="nav-link">🌙 Evening Test</a></li>
     <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
-    <li><a href="progress.html" class="nav-link">Progress</a></li>
-    <li><a href="flashcards.html" class="nav-link">Flashcards</a></li>
-    <li><a href="notes.html" class="nav-link">Notes</a></li>
+    <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
+    <li><a href="ssbtest.html" class="nav-link">🎖️ SSB Tests</a></li>
     <li><a href="studymaterial.html" class="nav-link active">Study Material</a></li>
     <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
   </ul>
@@ -39,11 +40,26 @@
 </section>
 
 <div class="container sm-main">
+  <!-- Admin Uploaded Materials -->
+  <div id="adminMaterialsSection" class="admin-materials-section" style="display:none">
+    <h2 style="font-family:Rajdhani,sans-serif;color:var(--gold);font-size:1.4rem;margin-bottom:1rem">📤 Admin Uploaded Materials</h2>
+    <div id="adminMaterialsGrid" class="admin-materials-grid"></div>
+  </div>
+
   <!-- Subject selector -->
   <div class="sm-subject-nav" id="smSubjectNav"></div>
 
   <!-- Content area -->
   <div class="sm-content-area" id="smContentArea"></div>
+</div>
+
+<!-- Material Content Modal -->
+<div id="matModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeMatModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeMatModal()">✕</button>
+    <div id="matModalContent"></div>
+  </div>
 </div>
 
 <footer class="footer" style="margin-top:4rem">
@@ -54,5 +70,39 @@
 
 <script src="config.js"></script>
 <script src="studymaterial.js"></script>
+<script>
+// Load admin-uploaded materials
+(async function() {
+  const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
+  try {
+    const res = await fetch(`${API}/materials/`);
+    const data = await res.json();
+    const mats = data.materials || [];
+    if (!mats.length) return;
+    const sec = document.getElementById('adminMaterialsSection');
+    const grid = document.getElementById('adminMaterialsGrid');
+    sec.style.display = 'block';
+    grid.innerHTML = mats.map(m => `
+      <div style="background:#1a2a0a;border:1px solid #2a3a1a;border-radius:12px;padding:1.25rem">
+        <div style="color:var(--gold);font-weight:700;font-size:1rem;margin-bottom:0.25rem">${m.title}</div>
+        <div style="display:inline-block;background:rgba(212,175,55,0.15);color:var(--gold-light);padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${m.subject||'General'}</div>
+        <div style="color:#888;font-size:0.85rem;margin-bottom:0.75rem">${m.description||''}</div>
+        <button onclick="openMatModal(${JSON.stringify(m).replace(/"/g,'&quot;')})" 
+          style="background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem">
+          📖 View Content
+        </button>
+      </div>`).join('');
+  } catch(e) { /* No admin materials */ }
+})();
+
+function openMatModal(m) {
+  document.getElementById('matModalContent').innerHTML = `
+    <h3 style="font-family:Rajdhani,sans-serif;color:var(--gold);margin-bottom:0.5rem">${m.title}</h3>
+    <div style="color:#888;font-size:0.82rem;margin-bottom:1rem">${m.subject||''}</div>
+    <div style="color:#ccc;font-size:0.9rem;white-space:pre-wrap;line-height:1.6">${m.content||'No content available.'}</div>`;
+  document.getElementById('matModal').classList.remove('hidden');
+}
+function closeMatModal() { document.getElementById('matModal').classList.add('hidden'); }
+</script>
 </body>
 </html>

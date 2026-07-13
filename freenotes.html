@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Notes — DefencePrep AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .notes-hero{min-height:30vh;background:linear-gradient(135deg,#1a1e10,#2e3a1c,#1a1e10);display:flex;align-items:center;justify-content:center;padding:100px 2rem 2rem;text-align:center}
+    .notes-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:70vh;background:var(--section-dark)}
+    .notes-sidebar{background:#161b0e;border-right:1px solid rgba(255,255,255,.08);padding:1rem 0;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto}
+    .ns-item{padding:9px 1.2rem;cursor:pointer;color:#999;font-size:.87rem;border-left:3px solid transparent;transition:all .15s}
+    .ns-item:hover{color:#ddd;background:rgba(255,255,255,.04)}
+    .ns-item.active{color:var(--gold-light);border-left-color:var(--gold);background:rgba(201,168,76,.08)}
+    .ns-section{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:#444;padding:.8rem 1.2rem .3rem;font-weight:700}
+    .notes-content{padding:2rem}
+    .search-bar-notes{display:flex;gap:.8rem;margin-bottom:2rem}
+    .search-bar-notes input{flex:1;padding:10px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:white;font-size:.9rem;outline:none}
+    .search-bar-notes input:focus{border-color:var(--gold)}
+    .accordion{margin-bottom:1rem;background:rgba(255,255,255,.04);border-radius:8px;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .acc-head{padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:white;font-weight:600}
+    .acc-head:hover{background:rgba(255,255,255,.03)}
+    .acc-body{padding:0 1.2rem 1.2rem;display:none;color:#ccc;font-size:.9rem;line-height:1.8}
+    .acc-body.open{display:block}
+    .acc-arrow{color:#555;font-size:1.2rem}
+    table.notes-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1rem 0}
+    .notes-table th{background:rgba(201,168,76,.1);color:var(--gold-light);padding:8px 12px;text-align:left;border:1px solid rgba(255,255,255,.08)}
+    .notes-table td{padding:8px 12px;border:1px solid rgba(255,255,255,.08);color:#ccc}
+    .notes-table tr:hover td{background:rgba(255,255,255,.02)}
+    .formula-box{background:rgba(255,255,255,.04);border-radius:6px;border-left:3px solid var(--gold);padding:.7rem 1rem;margin:.4rem 0;font-family:monospace;color:var(--gold-light);font-size:.88rem}
+    .print-btn{padding:7px 16px;border-radius:6px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:var(--gold-light);cursor:pointer;font-size:.82rem;float:right}
+    @media(max-width:768px){.notes-layout{grid-template-columns:1fr}.notes-sidebar{position:static;max-height:none;display:flex;flex-wrap:wrap;padding:.5rem}}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+      <span class="brand-icon">🛡️</span><span class="brand-name">DefencePrep<span class="brand-ai">AI</span></span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="cds.html" class="nav-link">PYQ</a></li>
+    <li><a href="freenotes.html" class="nav-link active">Free Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="mentor.html" class="nav-link">AI Mentor</a></li>
+  </ul>
+</nav>
+
+<section class="notes-hero">
+  <div>
+    <div class="hero-badge">📚 Free Study Notes — CDS · NDA · AFCAT · SSB</div>
+    <h1 class="hero-title">Free <span class="highlight">Notes</span></h1>
+    <p class="hero-subtitle">Comprehensive notes, formula sheets, cheatsheets — all free, no login required</p>
+  </div>
+</section>
+
+<div class="notes-layout">
+  <aside class="notes-sidebar">
+    <div class="ns-section">English</div>
+    <div class="ns-item active" onclick="showNote('eng-grammar',this)">Grammar Rules</div>
+    <div class="ns-item" onclick="showNote('eng-vocab',this)">Vocabulary List</div>
+    <div class="ns-item" onclick="showNote('eng-idioms',this)">Idioms & Phrases</div>
+    <div class="ns-item" onclick="showNote('eng-errors',this)">Common Errors</div>
+    <div class="ns-section">Mathematics</div>
+    <div class="ns-item" onclick="showNote('maths-arith',this)">Arithmetic Formulas</div>
+    <div class="ns-item" onclick="showNote('maths-algebra',this)">Algebra Formulas</div>
+    <div class="ns-item" onclick="showNote('maths-geo',this)">Geometry Formulas</div>
+    <div class="ns-item" onclick="showNote('maths-trig',this)">Trigonometry</div>
+    <div class="ns-item" onclick="showNote('maths-mensuration',this)">Mensuration</div>
+    <div class="ns-section">General Knowledge</div>
+    <div class="ns-item" onclick="showNote('gk-history',this)">Important Dates</div>
+    <div class="ns-item" onclick="showNote('gk-polity',this)">Constitution Articles</div>
+    <div class="ns-item" onclick="showNote('gk-defence',this)">Defence Forces</div>
+    <div class="ns-item" onclick="showNote('gk-geo',this)">Rivers & Mountains</div>
+    <div class="ns-section">SSB</div>
+    <div class="ns-item" onclick="showNote('ssb-overview',this)">SSB Overview</div>
+    <div class="ns-item" onclick="showNote('ssb-olq',this)">15 OLQs</div>
+    <div class="ns-item" onclick="showNote('ssb-tat',this)">TAT/WAT/SRT Tips</div>
+  </aside>
+  <main class="notes-content" id="notesMain">
+    <div class="search-bar-notes">
+      <input type="text" id="notesSearch" placeholder="🔍 Search across all notes..." oninput="searchNotes()"/>
+      <button class="btn btn-primary" style="font-size:.85rem" onclick="document.getElementById('notesSearch').value='';showNote(currentNote,null)">Clear</button>
+    </div>
+    <div id="noteContent"></div>
+  </main>
+</div>
+
+<footer class="footer" style="margin-top:0">
+  <div class="container"><div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div></div>
+</footer>
+<script src="config.js"></script>
+<script src="freenotes.js"></script>
+</body>
+</html>
