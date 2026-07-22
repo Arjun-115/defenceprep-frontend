@@ -98,40 +98,62 @@ function renderEtQuestion() {
   const total = etQuestions.length;
   if (etIndex >= total) { submitET(); return; }
   const q = etQuestions[etIndex];
-  document.getElementById('etProgress').style.width = (etIndex/total*100)+'%';
-  document.getElementById('etQCounter').textContent = `Q ${etIndex+1}/${total}`;
-  document.getElementById('etCorrect').textContent = `✅ ${etCorrect} correct`;
+
+  document.getElementById('etProgress').style.width = (etIndex / total * 100) + '%';
+  document.getElementById('etQCounter').textContent = `Q ${etIndex + 1} / ${total}`;
+  document.getElementById('etCorrect').textContent  = `✅ ${etCorrect} correct`;
+
   document.getElementById('etQuestion').innerHTML = `
-    <div class="assess-question-area">
-      <div class="assess-q-meta">
-        <span class="q-badge badge-year">${q.year}</span>
-        <span class="q-badge badge-paper">Paper ${q.paper}</span>
-        <span class="q-badge badge-topic">${q.topic}</span>
-        <span class="q-badge badge-subject">${q.subject}</span>
+    <div class="et-question-area">
+
+      <div class="et-q-meta">
+        <span class="et-badge et-badge-year">📅 ${q.year}</span>
+        <span class="et-badge et-badge-paper">Paper ${q.paper || 'I'}</span>
+        <span class="et-badge et-badge-topic">${q.topic || ''}</span>
+        <span class="et-badge et-badge-subj">${q.subject || ''}</span>
       </div>
-      <div class="assess-q-text">Q${etIndex+1}. ${q.question}</div>
-      <div class="assess-options">
-        ${q.options.map(opt => `
-          <button class="assess-option" onclick="selectEtAnswer(${q.id},'${opt.replace(/'/g,"\\'")}','${q.answer.replace(/'/g,"\\'")}',this,'${q.explanation.replace(/'/g,"\\'")}')">
-            ${opt}
+
+      <div class="et-q-number">Question ${etIndex + 1} of ${total}</div>
+      <div class="et-q-text">${q.question}</div>
+
+      <div class="et-q-options">
+        ${q.options.map((opt, i) => `
+          <button class="et-opt"
+            onclick="selectEtAnswer(${q.id},'${opt.replace(/'/g,"\\'")}','${q.answer.replace(/'/g,"\\'")}',this,'${(q.explanation||'').replace(/'/g,"\\'")}')">
+            <span class="et-opt-label">${['A','B','C','D'][i]}</span>
+            <span class="et-opt-text">${opt}</span>
           </button>`).join('')}
       </div>
-      <div id="et-exp" class="assess-explanation hidden"></div>
-      <div id="et-next" class="hidden" style="margin-top:1rem">
-        <button class="btn btn-primary" onclick="etNextQ()">
-          ${etIndex+1 < etQuestions.length ? 'Next →' : 'Finish Test →'}
+
+      <div id="et-exp" class="et-explanation" style="display:none"></div>
+
+      <div id="et-next" style="display:none;margin-top:1.2rem">
+        <button class="btn btn-primary" onclick="etNextQ()" style="padding:12px 28px">
+          ${etIndex + 1 < etQuestions.length ? 'Next Question →' : 'Finish & See Results →'}
         </button>
       </div>
     </div>`;
 }
 
 function selectEtAnswer(qid, selected, correct, btn, explanation) {
-  document.querySelectorAll('.assess-option').forEach(b => b.disabled = true);
-  if (selected === correct) { btn.classList.add('correct'); etCorrect++; }
-  else { btn.classList.add('wrong'); document.querySelectorAll('.assess-option').forEach(b => { if (b.textContent.trim()===correct) b.classList.add('correct'); }); }
-  document.getElementById('et-exp').textContent = '💡 ' + explanation;
-  document.getElementById('et-exp').classList.remove('hidden');
-  document.getElementById('et-next').classList.remove('hidden');
+  // Disable all options
+  btn.closest('.et-q-options').querySelectorAll('.et-opt').forEach(b => {
+    b.disabled = true;
+    if (b.querySelector('.et-opt-text')?.textContent.trim() === correct) {
+      b.classList.add('correct');
+    }
+  });
+  if (selected !== correct) btn.classList.add('wrong');
+  else { etCorrect++; }
+
+  // Show explanation
+  const expEl = document.getElementById('et-exp');
+  expEl.innerHTML = `<span style="color:var(--gold-light);font-weight:600">💡 Explanation:</span> ${explanation}`;
+  expEl.style.display = 'block';
+
+  // Show next button
+  document.getElementById('et-next').style.display = 'block';
+
   etAnswers[qid] = selected === correct;
   document.getElementById('etCorrect').textContent = `✅ ${etCorrect} correct`;
 }
