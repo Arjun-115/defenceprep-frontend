@@ -1,4 +1,14 @@
-// SSB TEST DATA
+// Fisher-Yates shuffle to randomise answer positions
+function shuffleOptions(q) {
+  const opts = [...q.options];
+  const correct = q.answer;
+  for (let i = opts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  return { ...q, options: opts, answer: correct };
+}
+
 const TAT_IMAGES = [
   "A young man standing at a crossroads, looking at two different paths in a forest.",
   "A group of soldiers advancing through difficult terrain under heavy rain.",

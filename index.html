@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DefencePrep AI — Crack Your Defence Exam</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 </head>
 <body>
-
-<!-- NAV -->
 <nav class="navbar">
   <div class="nav-brand">
     <span class="brand-icon">🛡️</span>
@@ -20,11 +18,10 @@
     <li><a href="#exams" class="nav-link">Exams</a></li>
     <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
     <li><a href="currentaffairs.html" class="nav-link">📰 Current Affairs</a></li>
-    <li><a href="eveningtest.html" class="nav-link">🌙 Evening Test</a></li>
-    <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
-    <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
+    <li><a href="mocktest.html" class="nav-link">🎯 Mock Test</a></li>
     <li><a href="ssbtest.html" class="nav-link">🎖️ SSB Tests</a></li>
-    <li><a href="studymaterial.html" class="nav-link">Study Material</a></li>
+    <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
+    <li><a href="studymaterial.html" class="nav-link">📚 Materials</a></li>
     <li><a href="mentor.html" class="nav-link">🤖 AI Mentor</a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleMenu()">☰</button>
@@ -39,27 +36,13 @@
     <p class="hero-subtitle">Comprehensive preparation for CDS, AFCAT, NDA, Navy & SSB with AI-powered personalized learning</p>
     <div class="hero-buttons">
       <a href="#exams" class="btn btn-primary">Start Preparing →</a>
-      <a href="#pyq" class="btn btn-outline">Attempt PYQs</a>
+      <a href="cds.html" class="btn btn-outline">Attempt PYQs</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Exam Tracks</span></div>
-      <div class="stat"><span class="stat-num">650+</span><span class="stat-label">PYQ Questions</span></div>
+      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Exam Tracks</span></div>
+      <div class="stat"><span class="stat-num">1100+</span><span class="stat-label">PYQ Questions</span></div>
       <div class="stat"><span class="stat-num">15</span><span class="stat-label">OLQs Covered</span></div>
       <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Forever</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- NOTIFICATIONS SECTION -->
-<section class="notifications-section">
-  <div class="container">
-    <div class="notif-ticker-wrap">
-      <span class="notif-label">🔔 LATEST</span>
-      <div class="ticker-track" id="notifTicker">Loading...</div>
-      <button class="notif-expand-btn" onclick="toggleNotifPanel()">▼ All</button>
-    </div>
-    <div id="notifPanel" class="notif-panel hidden" id="notifList">
-      <div id="notifList"></div>
     </div>
   </div>
 </section>
@@ -71,13 +54,10 @@
       <h2 class="section-title">Choose Your Exam</h2>
       <p class="section-subtitle">Select the exam you're targeting and get a personalized preparation roadmap</p>
     </div>
-    <div class="exam-grid" id="examGrid">
-      <div class="loading">Loading exams...</div>
-    </div>
+    <div class="exam-grid" id="examGrid"><div class="loading">Loading exams...</div></div>
   </div>
 </section>
 
-<!-- EXAM DETAIL MODAL -->
 <div id="examModal" class="modal hidden">
   <div class="modal-overlay" onclick="closeModal()"></div>
   <div class="modal-box">
@@ -86,8 +66,22 @@
   </div>
 </div>
 
+<!-- CURRENT AFFAIRS HIGHLIGHT -->
+<section class="section section-dark" id="ca-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">📰 Current Affairs</h2>
+      <p class="section-subtitle">Stay updated with latest defence & strategic affairs — attempt today's question</p>
+    </div>
+    <div id="homeCACard" style="max-width:700px;margin:0 auto"></div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <a href="currentaffairs.html" class="btn btn-primary">View All Current Affairs →</a>
+    </div>
+  </div>
+</section>
+
 <!-- PYQ SECTION -->
-<section id="pyq" class="section section-dark">
+<section id="pyq" class="section">
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">Previous Year Questions</h2>
@@ -103,11 +97,12 @@
       </select>
       <select id="pyqYearFilter" onchange="loadPYQ()">
         <option value="">All Years</option>
+        <option value="2024">2024</option>
         <option value="2023">2023</option>
         <option value="2022">2022</option>
-        <option value="2021">2021</option>
       </select>
       <button class="btn btn-primary" onclick="loadPYQ()">Filter</button>
+      <a href="cds.html" class="btn btn-outline" style="font-size:0.88rem">Full PYQ Bank →</a>
     </div>
     <div id="pyqContainer" class="pyq-container"></div>
     <div id="quizScore" class="quiz-score hidden"></div>
@@ -118,7 +113,7 @@
 </section>
 
 <!-- SSB SECTION -->
-<section id="ssb" class="section">
+<section id="ssb" class="section section-dark">
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">SSB Interview Prep</h2>
@@ -132,11 +127,14 @@
       </div>
       <div id="ssbContent" class="ssb-content"></div>
     </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="ssbtest.html" class="btn btn-primary">🎖️ Practice SSB Tests (TAT/WAT/SRT/PPDT) →</a>
+    </div>
   </div>
 </section>
 
 <!-- LEARNING SECTION -->
-<section id="learning" class="section section-dark">
+<section id="learning" class="section">
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">Personalized Learning</h2>
@@ -160,7 +158,6 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-content">
@@ -172,7 +169,7 @@
       <div class="footer-links">
         <h4>Exams</h4>
         <ul>
-          <li><a href="#exams">CDS</a></li>
+          <li><a href="cds.html">CDS</a></li>
           <li><a href="#exams">AFCAT</a></li>
           <li><a href="#exams">NDA</a></li>
           <li><a href="#exams">Navy</a></li>
@@ -181,55 +178,48 @@
       <div class="footer-links">
         <h4>Prepare</h4>
         <ul>
-          <li><a href="#pyq">PYQ Practice</a></li>
-          <li><a href="#ssb">SSB Prep</a></li>
-          <li><a href="#learning">Study Plans</a></li>
+          <li><a href="cds.html">PYQ Practice</a></li>
+          <li><a href="ssbtest.html">SSB Tests</a></li>
+          <li><a href="freenotes.html">Free Notes</a></li>
+          <li><a href="studymaterial.html">Study Materials</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p>
-    </div>
+    <div class="footer-bottom"><p>© 2024 DefencePrep AI — Jai Hind 🇮🇳</p></div>
   </div>
 </footer>
-
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script>
-// Notifications ticker
-(async function loadNotifications() {
+// Load today's CA on home page
+(async function() {
   const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
-  const defaults = [
-    "CDS II 2024 notification released by UPSC",
-    "975+ PYQs now available across all subjects",
-    "SSB preparation module updated with latest OLQ guide"
-  ];
   try {
-    const res = await fetch(`${API}/admin/public/notifications`);
-    const data = await res.json();
-    const notifs = (data.notifications || []).map(n => n.text);
-    renderTicker(notifs.length ? notifs : defaults);
-    renderNotifList(data.notifications || []);
-  } catch(e) { renderTicker(defaults); }
+    const res = await fetch(`${API}/currentaffairs/today`);
+    const q = await res.json();
+    const el = document.getElementById('homeCACard');
+    if (!el) return;
+    el.innerHTML = `
+      <div style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);padding:1.5rem">
+        <div style="display:flex;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap">
+          <span class="pyq-tag">${q.category||'Defence'}</span>
+          <span class="pyq-tag">${q.date||''}</span>
+        </div>
+        <div style="color:var(--gold-light);font-size:.82rem;margin-bottom:.5rem">${q.headline||''}</div>
+        <div style="color:#ddd;margin-bottom:1.2rem;line-height:1.6">${q.question}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem" id="homeCaOpts">
+          ${q.options.map(opt=>`<button class="pyq-option" onclick="homeCAAnswer('${opt.replace(/'/g,"\\'")}','${(q.answer||'').replace(/'/g,"\\'")}',this,'${(q.explanation||'').replace(/'/g,"\\'")}',document.getElementById('homeCaExp'))">${opt}</button>`).join('')}
+        </div>
+        <div id="homeCaExp" style="margin-top:.8rem;padding:8px 12px;background:rgba(201,168,76,.08);border-left:3px solid var(--gold);color:#b0b0a0;font-size:.85rem;border-radius:0 8px 8px 0;display:none"></div>
+      </div>`;
+  } catch(e) {}
 })();
-function renderTicker(msgs) {
-  const t = document.getElementById('notifTicker');
-  if (!t) return;
-  t.innerHTML = msgs.map(m => `<span class="ticker-item">🔔 ${m}</span>`).join('<span class="ticker-sep"> &nbsp;|&nbsp; </span>');
+function homeCAAnswer(sel,correct,btn,exp,expEl){
+  btn.closest('[id="homeCaOpts"]')?.querySelectorAll('.pyq-option')?.forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct)b.classList.add('correct');});
+  if(sel!==correct)btn.classList.add('wrong');
+  if(expEl){expEl.textContent='💡 '+exp;expEl.style.display='block';}
 }
-function renderNotifList(items) {
-  const el = document.getElementById('notifList');
-  if (!el || !items.length) return;
-  el.innerHTML = items.map(n => `<div class="notif-item"><span class="notif-badge notif-${n.type||'update'}">${(n.type||'update').toUpperCase()}</span><span>${n.text}</span><span class="notif-date">${n.date||''}</span></div>`).join('');
-}
-function toggleNotifPanel() {
-  document.getElementById('notifPanel').classList.toggle('hidden');
-}
-</script>
-<script>
-document.addEventListener('keydown', function(e) {
-  if (e.ctrlKey && e.shiftKey && e.key === 'A') window.location.href = 'admin.html';
-});
+document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.shiftKey&&e.key==='A')window.location.href='admin.html';});
 </script>
 </body>
 </html>

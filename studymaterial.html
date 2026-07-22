@@ -71,30 +71,60 @@
 <script src="config.js"></script>
 <script src="studymaterial.js"></script>
 <script>
-// Load admin-uploaded materials
+// Load admin-uploaded materials AND PDF uploads
 (async function() {
   const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
   try {
-    const res = await fetch(`${API}/materials/`);
-    const data = await res.json();
-    const mats = data.materials || [];
-    if (!mats.length) return;
+    const [matRes, uploadRes] = await Promise.all([
+      fetch(`${API}/materials/`),
+      fetch(`${API}/admin/uploads/public`)
+    ]);
+    const matData = await matRes.json();
+    const uploadData = await uploadRes.json();
+    const mats = matData.materials || [];
+    const uploads = (uploadData.uploads || []).filter(u => u.questions_extracted > 0);
+
+    if (!mats.length && !uploads.length) return;
     const sec = document.getElementById('adminMaterialsSection');
     const grid = document.getElementById('adminMaterialsGrid');
     sec.style.display = 'block';
-    grid.innerHTML = mats.map(m => `
-      <div style="background:#1a2a0a;border:1px solid #2a3a1a;border-radius:12px;padding:1.25rem">
+
+    // Text/note materials
+    let html = mats.map(m => `
+      <div style="background:#1a2a0a;border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:1.25rem">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem">
+          <span style="font-size:1.2rem">${m.type==='pdf'?'📄':m.type==='formula'?'📐':'📝'}</span>
+          <div style="color:var(--gold);font-weight:700;font-size:1rem">${m.title}</div>
+        </div>
+        <span style="display:inline-block;background:rgba(212,175,55,0.15);color:var(--gold-light);padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${m.subject||'General'}</span>
+        <div style="color:#aaa;font-size:0.85rem;margin-bottom:0.8rem">${m.description||''}</div>
+        ${m.content ? `<button onclick="openMatModal(${JSON.stringify(m).replace(/"/g,'&quot;')})"
+          style="background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem">
+          📖 View Content</button>` : ''}
+      </div>`).join('');
+
+    // PDF uploads with extracted questions
+    html += uploads.map(u => `
+      <div style="background:#0a1a2a;border:1px solid rgba(88,166,255,0.25);border-radius:12px;padding:1.25rem">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem">
+          <span style="font-size:1.2rem">📄</span>
+          <div style="color:#58a6ff;font-weight:700;font-size:1rem">${u.filename}</div>
+        </div>
+        <span style="display:inline-block;background:rgba(88,166,255,0.12);color:#90c8ff;padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${u.subject} · ${u.year}</span>
+        <div style="color:#aaa;font-size:0.85rem;margin-bottom:0.8rem">📊 ${u.questions_extracted} questions extracted · ${u.file_size_kb} KB</div>
+        <div style="color:#666;font-size:0.78rem">Uploaded: ${u.uploaded_at?.slice(0,10)||''}</div>
+        <div style="margin-top:0.8rem">
+          <a href="cds.html" style="background:none;border:1px solid #58a6ff;color:#58a6ff;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem;text-decoration:none">
+            📚 Practice Questions →</a>
+        </div>
+      </div>`).join('');
+
+    grid.innerHTML = html;
+  } catch(e) { /* No admin materials */ }
+})();
         <div style="color:var(--gold);font-weight:700;font-size:1rem;margin-bottom:0.25rem">${m.title}</div>
         <div style="display:inline-block;background:rgba(212,175,55,0.15);color:var(--gold-light);padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${m.subject||'General'}</div>
         <div style="color:#888;font-size:0.85rem;margin-bottom:0.75rem">${m.description||''}</div>
-        <button onclick="openMatModal(${JSON.stringify(m).replace(/"/g,'&quot;')})" 
-          style="background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem">
-          📖 View Content
-        </button>
-      </div>`).join('');
-  } catch(e) { /* No admin materials */ }
-})();
-
 function openMatModal(m) {
   document.getElementById('matModalContent').innerHTML = `
     <h3 style="font-family:Rajdhani,sans-serif;color:var(--gold);margin-bottom:0.5rem">${m.title}</h3>
