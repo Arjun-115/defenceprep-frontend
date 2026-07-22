@@ -21,7 +21,6 @@
     <li><a href="index.html" class="nav-link">Home</a></li>
     <li><a href="cds.html" class="nav-link">CDS Prep</a></li>
     <li><a href="currentaffairs.html" class="nav-link">📰 Current Affairs</a></li>
-    <li><a href="eveningtest.html" class="nav-link">🌙 Evening Test</a></li>
     <li><a href="mocktest.html" class="nav-link">Mock Test</a></li>
     <li><a href="freenotes.html" class="nav-link">📖 Free Notes</a></li>
     <li><a href="ssbtest.html" class="nav-link">🎖️ SSB Tests</a></li>
@@ -35,28 +34,33 @@
   <div class="sm-hero-content">
     <div class="hero-badge">📚 Comprehensive Study Material</div>
     <h1 class="hero-title">Study <span class="highlight">Material</span></h1>
-    <p class="hero-subtitle">Complete reference notes for CDS English, Mathematics, GK, and SSB</p>
+    <p class="hero-subtitle">Admin-uploaded PDFs, notes and complete reference material for CDS, NDA, AFCAT & SSB</p>
   </div>
 </section>
 
 <div class="container sm-main">
-  <!-- Admin Uploaded Materials -->
-  <div id="adminMaterialsSection" class="admin-materials-section" style="display:none">
-    <h2 style="font-family:Rajdhani,sans-serif;color:var(--gold);font-size:1.4rem;margin-bottom:1rem">📤 Admin Uploaded Materials</h2>
-    <div id="adminMaterialsGrid" class="admin-materials-grid"></div>
+
+  <!-- ── UPLOADED BY ADMIN ── always shown, loads dynamically -->
+  <div class="uploaded-section">
+    <div class="uploaded-header">
+      <h2>📤 Uploaded Study Materials</h2>
+      <span id="uploadedCount" class="uploaded-count">Loading...</span>
+    </div>
+    <div id="uploadedGrid" class="uploaded-grid">
+      <div style="color:#555;padding:2rem;text-align:center">Loading materials...</div>
+    </div>
   </div>
 
-  <!-- Subject selector -->
+  <!-- ── BUILT-IN MATERIAL ── -->
   <div class="sm-subject-nav" id="smSubjectNav"></div>
-
-  <!-- Content area -->
   <div class="sm-content-area" id="smContentArea"></div>
+
 </div>
 
-<!-- Material Content Modal -->
+<!-- Modal to view material content -->
 <div id="matModal" class="modal hidden">
   <div class="modal-overlay" onclick="closeMatModal()"></div>
-  <div class="modal-box">
+  <div class="modal-box" style="max-width:800px">
     <button class="modal-close" onclick="closeMatModal()">✕</button>
     <div id="matModalContent"></div>
   </div>
@@ -71,68 +75,119 @@
 <script src="config.js"></script>
 <script src="studymaterial.js"></script>
 <script>
-// Load admin-uploaded materials AND PDF uploads
-(async function() {
-  const API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
+const _API = typeof API_BASE !== 'undefined' ? API_BASE : 'http://localhost:8000/api';
+
+async function loadUploadedMaterials() {
+  const grid = document.getElementById('uploadedGrid');
+  const countEl = document.getElementById('uploadedCount');
   try {
-    const [matRes, uploadRes] = await Promise.all([
-      fetch(`${API}/materials/`),
-      fetch(`${API}/admin/uploads/public`)
+    // Load both text materials and PDF uploads in parallel
+    const [matRes, pdfRes] = await Promise.all([
+      fetch(_API + '/materials/'),
+      fetch(_API + '/admin/uploads/public')
     ]);
-    const matData = await matRes.json();
-    const uploadData = await uploadRes.json();
-    const mats = matData.materials || [];
-    const uploads = (uploadData.uploads || []).filter(u => u.questions_extracted > 0);
 
-    if (!mats.length && !uploads.length) return;
-    const sec = document.getElementById('adminMaterialsSection');
-    const grid = document.getElementById('adminMaterialsGrid');
-    sec.style.display = 'block';
+    const matData = matRes.ok ? await matRes.json() : { materials: [] };
+    const pdfData = pdfRes.ok ? await pdfRes.json() : { uploads: [] };
 
-    // Text/note materials
-    let html = mats.map(m => `
-      <div style="background:#1a2a0a;border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:1.25rem">
-        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem">
-          <span style="font-size:1.2rem">${m.type==='pdf'?'📄':m.type==='formula'?'📐':'📝'}</span>
-          <div style="color:var(--gold);font-weight:700;font-size:1rem">${m.title}</div>
-        </div>
-        <span style="display:inline-block;background:rgba(212,175,55,0.15);color:var(--gold-light);padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${m.subject||'General'}</span>
-        <div style="color:#aaa;font-size:0.85rem;margin-bottom:0.8rem">${m.description||''}</div>
-        ${m.content ? `<button onclick="openMatModal(${JSON.stringify(m).replace(/"/g,'&quot;')})"
-          style="background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem">
-          📖 View Content</button>` : ''}
-      </div>`).join('');
+    const textMaterials = matData.materials || [];
+    const pdfUploads    = pdfData.uploads   || [];
+    const total = textMaterials.length + pdfUploads.length;
 
-    // PDF uploads with extracted questions
-    html += uploads.map(u => `
-      <div style="background:#0a1a2a;border:1px solid rgba(88,166,255,0.25);border-radius:12px;padding:1.25rem">
-        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem">
-          <span style="font-size:1.2rem">📄</span>
-          <div style="color:#58a6ff;font-weight:700;font-size:1rem">${u.filename}</div>
-        </div>
-        <span style="display:inline-block;background:rgba(88,166,255,0.12);color:#90c8ff;padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${u.subject} · ${u.year}</span>
-        <div style="color:#aaa;font-size:0.85rem;margin-bottom:0.8rem">📊 ${u.questions_extracted} questions extracted · ${u.file_size_kb} KB</div>
-        <div style="color:#666;font-size:0.78rem">Uploaded: ${u.uploaded_at?.slice(0,10)||''}</div>
-        <div style="margin-top:0.8rem">
-          <a href="cds.html" style="background:none;border:1px solid #58a6ff;color:#58a6ff;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem;text-decoration:none">
-            📚 Practice Questions →</a>
-        </div>
-      </div>`).join('');
+    countEl.textContent = total + ' item' + (total !== 1 ? 's' : '');
+
+    if (total === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:3rem;color:#555">
+          <div style="font-size:2.5rem;margin-bottom:1rem">📭</div>
+          <div style="font-size:1rem;color:#666">No materials uploaded yet.</div>
+          <div style="font-size:0.85rem;color:#444;margin-top:.5rem">
+            Admin can upload PDFs and notes from the Admin Panel (Ctrl+Shift+A)
+          </div>
+        </div>`;
+      return;
+    }
+
+    let html = '';
+
+    // TEXT/NOTE MATERIALS
+    textMaterials.forEach(m => {
+      const icon = m.type === 'pdf' ? '📄' : m.type === 'formula' ? '📐' : '📝';
+      html += `
+        <div class="mat-card mat-card-text">
+          <div class="mat-card-icon">${icon}</div>
+          <div class="mat-card-title">${m.title || 'Untitled'}</div>
+          <div class="mat-card-meta">
+            <span class="mat-tag">${m.subject || 'General'}</span>
+            <span class="mat-tag mat-tag-blue">${m.type || 'note'}</span>
+          </div>
+          <div class="mat-card-desc">${m.description || ''}</div>
+          <div class="mat-card-actions">
+            ${m.content
+              ? `<button class="btn btn-primary" style="font-size:.82rem;padding:7px 16px"
+                   onclick='openMatModal(${JSON.stringify({title:m.title,subject:m.subject,content:m.content}).replace(/'/g,"&#39;")})'>
+                   📖 Read Material
+                 </button>`
+              : '<span style="color:#555;font-size:.82rem">No content yet</span>'
+            }
+          </div>
+        </div>`;
+    });
+
+    // PDF UPLOADS
+    pdfUploads.forEach(u => {
+      html += `
+        <div class="mat-card mat-card-pdf">
+          <div class="mat-card-icon">📄</div>
+          <div class="mat-card-title">${u.filename || 'PDF File'}</div>
+          <div class="mat-card-meta">
+            <span class="mat-tag">${u.subject || ''}</span>
+            <span class="mat-tag mat-tag-blue">Year ${u.year || ''}</span>
+            <span class="mat-tag mat-tag-green">${u.questions_extracted || 0} Questions</span>
+          </div>
+          <div class="mat-card-desc">
+            ${u.file_size_kb ? u.file_size_kb + ' KB' : ''} 
+            ${u.uploaded_at ? '· Uploaded ' + (u.uploaded_at.slice(0,10)) : ''}
+          </div>
+          <div class="mat-card-actions">
+            ${u.questions_extracted > 0
+              ? `<a href="cds.html" class="btn btn-primary" style="font-size:.82rem;padding:7px 16px">
+                   📚 Practice Questions →
+                 </a>`
+              : '<span style="color:#555;font-size:.82rem">Questions being processed</span>'
+            }
+          </div>
+        </div>`;
+    });
 
     grid.innerHTML = html;
-  } catch(e) { /* No admin materials */ }
-})();
-        <div style="color:var(--gold);font-weight:700;font-size:1rem;margin-bottom:0.25rem">${m.title}</div>
-        <div style="display:inline-block;background:rgba(212,175,55,0.15);color:var(--gold-light);padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-bottom:0.5rem">${m.subject||'General'}</div>
-        <div style="color:#888;font-size:0.85rem;margin-bottom:0.75rem">${m.description||''}</div>
+
+  } catch(e) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:2rem">
+        <div style="color:#f08090;font-size:.9rem">⚠️ Could not load materials. Backend may be starting up.</div>
+        <button onclick="loadUploadedMaterials()" class="btn btn-outline" style="margin-top:1rem;font-size:.85rem">
+          🔄 Retry
+        </button>
+      </div>`;
+    countEl.textContent = 'Error';
+  }
+}
+
 function openMatModal(m) {
   document.getElementById('matModalContent').innerHTML = `
-    <h3 style="font-family:Rajdhani,sans-serif;color:var(--gold);margin-bottom:0.5rem">${m.title}</h3>
-    <div style="color:#888;font-size:0.82rem;margin-bottom:1rem">${m.subject||''}</div>
-    <div style="color:#ccc;font-size:0.9rem;white-space:pre-wrap;line-height:1.6">${m.content||'No content available.'}</div>`;
+    <h3 style="font-family:Rajdhani,sans-serif;color:var(--gold);font-size:1.6rem;margin-bottom:.5rem">${m.title || ''}</h3>
+    <div style="color:#888;font-size:.82rem;margin-bottom:1.2rem">${m.subject || ''}</div>
+    <div style="color:#ccc;font-size:.9rem;white-space:pre-wrap;line-height:1.7;border-top:1px solid rgba(255,255,255,.08);padding-top:1rem">${m.content || 'No content available.'}</div>`;
   document.getElementById('matModal').classList.remove('hidden');
 }
-function closeMatModal() { document.getElementById('matModal').classList.add('hidden'); }
+
+function closeMatModal() {
+  document.getElementById('matModal').classList.add('hidden');
+}
+
+// Load on page ready
+document.addEventListener('DOMContentLoaded', loadUploadedMaterials);
 </script>
 </body>
 </html>

@@ -101,3 +101,124 @@
   .sm-topic-grid { grid-template-columns: 1fr 1fr; }
   .formula-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── UPLOADED MATERIALS SECTION ── */
+.uploaded-section {
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+.uploaded-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.uploaded-header h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin: 0;
+}
+
+.uploaded-count {
+  background: rgba(201,168,76,0.15);
+  color: var(--gold-light);
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.uploaded-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+/* Material card */
+.mat-card {
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.mat-card-text {
+  background: #1a2a0a;
+  border-color: rgba(201,168,76,0.25);
+}
+
+.mat-card-text:hover { border-color: var(--gold); }
+
+.mat-card-pdf {
+  background: #0a1a2a;
+  border-color: rgba(88,166,255,0.25);
+}
+
+.mat-card-pdf:hover { border-color: #58a6ff; }
+
+.mat-card-icon { font-size: 2rem; }
+
+.mat-card-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.mat-card-meta {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.mat-tag {
+  background: rgba(201,168,76,0.12);
+  color: var(--gold-light);
+  padding: 2px 9px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+.mat-tag-blue {
+  background: rgba(88,166,255,0.1);
+  color: #90c8ff;
+  border-color: rgba(88,166,255,0.2);
+}
+
+.mat-tag-green {
+  background: rgba(63,185,80,0.1);
+  color: #6fd888;
+  border-color: rgba(63,185,80,0.2);
+}
+
+.mat-card-desc {
+  color: #888;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.mat-card-actions { margin-top: 0.5rem; }
+
+@media (max-width: 600px) {
+  .uploaded-grid { grid-template-columns: 1fr; }
+}
